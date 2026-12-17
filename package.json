@@ -13,7 +13,7 @@
     "db:migrate": "wrangler d1 execute lost-and-found-db --file=schema.sql",
     "db:migrate:local": "wrangler d1 execute lost-and-found-db --local --file=schema.sql",
     "db:reset:local": "wrangler d1 execute lost-and-found-db --local --command \"DROP TABLE IF EXISTS admin_sessions; DROP TABLE IF EXISTS reclaim_requests; DROP TABLE IF EXISTS items; DROP TABLE IF EXISTS admin_credentials;\" && npm run db:migrate:local",
-    "db:reset:remote": "wrangler d1 execute lost-and-found-db --remote --command \"DELETE FROM admin_sessions; DELETE FROM reclaim_requests; DELETE FROM items;\"",
+    "db:reset:remote": "npx wrangler d1 execute lost-and-found-db --remote --command \"DELETE FROM admin_sessions;\" && npx wrangler d1 execute lost-and-found-db --remote --command \"DELETE FROM reclaim_requests;\" && npx wrangler d1 execute lost-and-found-db --remote --command \"DELETE FROM items;\"",
     "db:seed:remote": "node scripts/seed-remote.js"
   },
   "devDependencies": {
