@@ -13,8 +13,6 @@ A Progressive Web App for a smart lost and found box. Users can report found ite
 | Design system | [Material Design 3](https://m3.material.io/) guidelines, hand-implemented |
 | Color scheme | [Sekiratte](https://sekiratte.sekiryl.is-a.dev), a custom theme by me ([@sekiryl](https://github.com/sekiryl)) |
 
-The fonts are downloaded from Google Fonts and served directly from the Worker. They are excluded from version control — see [Setup](#setup) below.
-
 ## Features
 
 - Report found items with photo, location, and timestamp
