@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lost-and-found",
+  "main": "src/worker.js",
+  "compatibility_date": "2024-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lost-and-found-db",
+      "database_id": "8fc0a46c-2993-4bd6-baec-e5f814f387bc"
+    }
+  ]
+}

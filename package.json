@@ -1,0 +1,21 @@
+{
+  "name": "lost-and-found",
+  "version": "1.0.0",
+  "description": "Smart Lost and Found Box web application",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build:static && wrangler dev",
+    "deploy": "npm run build:static && wrangler deploy",
+    "build:static": "node scripts/build-static.js",
+    "fonts:download": "node scripts/download-fonts.js",
+    "db:create": "wrangler d1 create lost-and-found-db",
+    "db:migrate": "wrangler d1 execute lost-and-found-db --file=schema.sql",
+    "db:migrate:local": "wrangler d1 execute lost-and-found-db --local --file=schema.sql",
+    "db:reset:local": "wrangler d1 execute lost-and-found-db --local --command \"DROP TABLE IF EXISTS admin_sessions; DROP TABLE IF EXISTS reclaim_requests; DROP TABLE IF EXISTS items; DROP TABLE IF EXISTS admin_credentials;\" && npm run db:migrate:local",
+    "db:reset:remote": "wrangler d1 execute lost-and-found-db --remote --command \"DELETE FROM admin_sessions; DELETE FROM reclaim_requests; DELETE FROM items;\""
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
